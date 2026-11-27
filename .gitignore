@@ -1,10 +1,14 @@
-__pycache__/
+*.egg-info/
 *.pyc
 *.pyo
-*.egg-info/
 .egg-info/
+.env
+.env.*
 .pytest_cache/
+.venv/
+__pycache__/
 build/
 dist/
-.venv/
+dist/*.tmp
+node_modules/
 venv/
