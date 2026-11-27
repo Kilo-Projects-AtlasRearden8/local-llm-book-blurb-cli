@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-blurb"
+version = "0.1.0"
+description = "Local-first CLI that drafts book-blurb variations against a configurable OpenAI-compatible endpoint (default Ollama)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["book-blurb", "ollama", "llm", "cli", "kdp", "publishing"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Text Processing",
+]
+
+[project.scripts]
+book-blurb = "blurb_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["blurb_cli*"]
