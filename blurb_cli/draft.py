@@ -69,7 +69,9 @@ def save_variations(
     """
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S")
+    now = dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y%m%dT%H%M%S")
+    created = now.isoformat()
     written: list[Path] = []
     for result in results:
         index = result["index"]
@@ -80,7 +82,7 @@ def save_variations(
             f"Book Blurb Variation {index}",
             f"Model: {model}",
             f"Endpoint: {endpoint}",
-            f"Created: {dt.datetime.now(dt.timezone.utc).isoformat()}",
+            f"Created: {created}",
             f"Source: {source}",
             "",
         ]

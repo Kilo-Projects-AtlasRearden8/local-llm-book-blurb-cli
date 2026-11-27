@@ -9,7 +9,13 @@ from pathlib import Path
 from typing import Optional
 
 from .client import BlurbClient, BlurbClientError
-from .draft import DEFAULT_OUT_DIR, DEFAULT_VARIATIONS, draft_variations, save_variations
+from .draft import (
+    DEFAULT_OUT_DIR,
+    DEFAULT_TEMPERATURE,
+    DEFAULT_VARIATIONS,
+    draft_variations,
+    save_variations,
+)
 
 DEFAULT_ENDPOINT = "http://localhost:11434/v1"
 DEFAULT_MODEL = "llama3.2"
@@ -80,6 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_OUT_DIR,
         help=f"output directory for saved blurbs (default {DEFAULT_OUT_DIR})",
     )
+    draft.add_argument(
+        "--temperature",
+        type=float,
+        default=DEFAULT_TEMPERATURE,
+        help=f"creativity (0.0-1.0, default {DEFAULT_TEMPERATURE})",
+    )
     return parser
 
 
@@ -92,13 +104,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     model = args.model or config.get("model", DEFAULT_MODEL)
     api_key = args.api_key or config.get("api_key")
     variations = args.variations or config.get("variations", DEFAULT_VARIATIONS)
+    temperature = args.temperature or config.get("temperature", DEFAULT_TEMPERATURE)
     out_dir = args.out or config.get("out_dir", DEFAULT_OUT_DIR)
 
     text = _read_input(args.text, args.file)
 
     client = BlurbClient(endpoint=endpoint, model=model, api_key=api_key)
     try:
-        results = draft_variations(client, text, count=variations)
+        results = draft_variations(client, text, count=variations, temperature=temperature)
     except BlurbClientError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

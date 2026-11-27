@@ -14,9 +14,11 @@ class _FakeClient:
     def __init__(self, contents):
         self._contents = contents
         self.calls = 0
+        self.temperatures = []
 
     def chat(self, messages, temperature=0.7):
         self.calls += 1
+        self.temperatures.append(temperature)
         assert messages[0]["role"] == "system"
         assert "Asdale Dynamics" in messages[0]["content"]
         return self._contents.pop(0)
@@ -33,6 +35,12 @@ def test_draft_variations_returns_indexed_results(tmp_path):
     assert client.calls == 2
     assert [r["index"] for r in results] == [1, 2]
     assert [r["content"] for r in results] == ["Blurb one.", "Blurb two."]
+
+
+def test_draft_variations_passes_temperature():
+    client = _FakeClient(["Blurb one.", "Blurb two."])
+    draft_variations(client, "source text", count=2, temperature=0.3)
+    assert client.temperatures == [0.3, 0.3]
 
 
 def test_draft_variations_rejects_zero_count():
